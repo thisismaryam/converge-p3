@@ -7,7 +7,8 @@ import re
 from pathlib import Path
 
 NOTES = Path(__file__).resolve().parents[2] / "notes"
-MAX_WORDS = 80   # choose it with your test set (deck s3-w12-d2): the smallest size that keeps your answers whole
+# choose it with your test set (deck s3-w12-d2): the smallest size that keeps your answers whole
+MAX_WORDS = 80
 
 
 def load_notes(folder=NOTES):
@@ -35,10 +36,19 @@ def chunk_note(name, text, max_words=MAX_WORDS):
     """One note as chunks: [{"chunk_id", "file", "heading", "text"}], cut at the seams, each with its label."""
     chunks = []
     stem = name.rsplit(".", 1)[0]
-    # TODO 1 (deck s3-w12-d2, fill "label-fill", and lab-s3v2-cut-it-right): go through sections(text) and pack
-    #   whole paragraphs into a chunk while it stays within max_words, never mixing two headings. Give each chunk
-    #   chunk_id f"{stem}-{n}" (n counts from 1), its file name and heading, and text that starts with its context
-    #   label on the first line, f"{name} > {heading}", then the words.
+
+    n = 1
+    for heading, para in sections(text):
+        if not para:
+            continue
+        chunk_text = f"{name} > {heading}\n{para}"
+        chunks.append({
+            "chunk_id": f"{stem}-{n}",
+            "file": name,
+            "heading": heading,
+            "text": chunk_text
+        })
+        n += 1
     return chunks
 
 

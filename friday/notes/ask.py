@@ -33,9 +33,20 @@ def check_citations(sentences, sent):
     that appears in that chunk's text exactly, word for word (our checker compares them exactly too)."""
     if not sentences:
         return False
-    # TODO 2 (deck s3-w12-d3, fill "quote-fill" and spot "any-chunk", lab-s3v2-show-your-sources): go through every
-    #   sentence. Fail when its chunk_id is not in sent, when its quote is shorter than 12 characters, or when the
-    #   quote is not inside sent[chunk_id]["text"]. Pass only when every sentence passes.
+
+    for s in sentences:
+        cid = s.get("chunk_id")
+        quote = s.get("quote", "")
+
+        if cid not in sent:
+            return False
+
+        if len(quote) < 12:
+            return False
+
+        if quote not in sent[cid]["text"]:
+            return False
+
     return True
 
 
@@ -65,15 +76,19 @@ def ask(question, chunks, model):
     chunks_read = list(sent)
     text = "\n\n".join(f"[{cid}] {c['text']}" for cid, c in sent.items())
     try:
-        reply = read_reply(model(PROMPT.format(chunks=text, question=question)))
+        reply = read_reply(
+            model(PROMPT.format(chunks=text, question=question)))
     except (ValueError, TypeError):
-        return abstain(chunks_read, started)   # a reply we can't read is never shown
+        # a reply we can't read is never shown
+        return abstain(chunks_read, started)
     sentences = reply.get("sentences") or []
     if not isinstance(sentences, list) or not all(isinstance(s, dict) for s in sentences):
-        return abstain(chunks_read, started)   # sentences must be a list of {"text", "chunk_id", "quote"}
-    # TODO 3 (deck s3-w12-d3, recall "abstain-when"): abstain with abstain(chunks_read, started) when the model says
-    #   answerable is false, or when check_citations(sentences, sent) fails: a receipt that doesn't check out is
-    #   never returned, so FRIDAY says it isn't in the notes instead of guessing.
+        # sentences must be a list of {"text", "chunk_id", "quote"}
+        return abstain(chunks_read, started)
+
+    if reply.get("answerable") is False or not check_citations(sentences, sent):
+        return abstain(chunks_read, started)
+
     return {
         "answer": " ".join(str(s.get("text", "")) for s in sentences),
         "answerable": True,

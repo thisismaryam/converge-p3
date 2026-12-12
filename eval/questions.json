@@ -1,5 +1,422 @@
 [
- {"id": "q1", "question": "Which room is the history test in?", "gold_chunk_ids": ["school-1"], "answerable": true, "expected": "room 4"},
- {"id": "q2", "question": "Why did my history test move to Saturday?", "gold_chunk_ids": ["school-1"], "answerable": true, "expected": "Friday"},
- {"id": "q3", "question": "What did I write about Mars?", "gold_chunk_ids": [], "answerable": false}
+    {
+        "id": "q1",
+        "question": "Which room is the history test in?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "room 4"
+    },
+    {
+        "id": "q2",
+        "question": "What day is the history test?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Friday"
+    },
+    {
+        "id": "q3",
+        "question": "When was the history test moved to?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Friday"
+    },
+    {
+        "id": "q4",
+        "question": "What should I bring to the history test?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "a pen"
+    },
+    {
+        "id": "q5",
+        "question": "Do I need to bring a pen for history?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Yes, bring a pen."
+    },
+    {
+        "id": "q6",
+        "question": "Where should I go for the history test on Friday?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "room 4"
+    },
+    {
+        "id": "q7",
+        "question": "Is the history test on Saturday?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "No, it is on Friday."
+    },
+    {
+        "id": "q8",
+        "question": "Which subject's test was moved?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "history"
+    },
+    {
+        "id": "q9",
+        "question": "What room number is written in my history note?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "4"
+    },
+    {
+        "id": "q10",
+        "question": "What do I need to take with me to the history test?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "a pen"
+    },
+    {
+        "id": "q11",
+        "question": "Does my note say the history test is on Friday?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Yes."
+    },
+    {
+        "id": "q12",
+        "question": "Does my history note mention a classroom?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Yes, room 4."
+    },
+    {
+        "id": "q13",
+        "question": "What is the location for the history test?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "room 4"
+    },
+    {
+        "id": "q14",
+        "question": "What is the one item I should bring for the history test?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "a pen"
+    },
+    {
+        "id": "q15",
+        "question": "Has the history test been moved to Friday or Saturday?",
+        "gold_chunk_ids": [
+            "school-1"
+        ],
+        "answerable": true,
+        "expected": "Friday"
+    },
+    {
+        "id": "q16",
+        "question": "What structure do plant cells have?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "a cell wall"
+    },
+    {
+        "id": "q17",
+        "question": "Do animal cells have a cell wall according to my note?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "No."
+    },
+    {
+        "id": "q18",
+        "question": "Which type of cell has a cell wall?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "plant cells"
+    },
+    {
+        "id": "q19",
+        "question": "Which type of cell does not have a cell wall?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "animal cells"
+    },
+    {
+        "id": "q20",
+        "question": "What is the difference between plant and animal cells in my note?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "Plant cells have a cell wall; animal cells do not."
+    },
+    {
+        "id": "q21",
+        "question": "Do plant cells have cell walls?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "Yes."
+    },
+    {
+        "id": "q22",
+        "question": "Do animal cells have cell walls?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "No."
+    },
+    {
+        "id": "q23",
+        "question": "What does my biology note say about plant cells?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "They have a cell wall."
+    },
+    {
+        "id": "q24",
+        "question": "What does my biology note say about animal cells?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "They do not have a cell wall."
+    },
+    {
+        "id": "q25",
+        "question": "Which cell type is described as having a wall: plant or animal?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "plant cells"
+    },
+    {
+        "id": "q26",
+        "question": "According to my notes, is a cell wall present in plant cells?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "Yes."
+    },
+    {
+        "id": "q27",
+        "question": "According to my notes, is a cell wall present in animal cells?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "No."
+    },
+    {
+        "id": "q28",
+        "question": "What biology topic did I make a note about?",
+        "gold_chunk_ids": [
+            "school-2"
+        ],
+        "answerable": true,
+        "expected": "the difference between plant and animal cells"
+    },
+    {
+        "id": "q29",
+        "question": "How much butter goes into the cookies?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "200 g"
+    },
+    {
+        "id": "q30",
+        "question": "How much sugar do I need for the cookies?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "100 g"
+    },
+    {
+        "id": "q31",
+        "question": "How long should the cookies bake?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "12 minutes"
+    },
+    {
+        "id": "q32",
+        "question": "Which ingredient do I mix with the sugar first?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "butter"
+    },
+    {
+        "id": "q33",
+        "question": "What is the first step in my cookie instructions?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "Mix 200 g butter with 100 g sugar."
+    },
+    {
+        "id": "q34",
+        "question": "What two ingredients are mixed together for the cookies?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "butter and sugar"
+    },
+    {
+        "id": "q35",
+        "question": "How many grams of butter and sugar are needed altogether, according to the note?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "200 g butter and 100 g sugar"
+    },
+    {
+        "id": "q36",
+        "question": "Do the cookie instructions say to bake for 12 minutes?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "Yes."
+    },
+    {
+        "id": "q37",
+        "question": "What should happen after mixing the butter and sugar?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "Bake for 12 minutes."
+    },
+    {
+        "id": "q38",
+        "question": "Is the butter amount 100 g or 200 g?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "200 g"
+    },
+    {
+        "id": "q39",
+        "question": "Is the sugar amount 100 g or 200 g?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "100 g"
+    },
+    {
+        "id": "q40",
+        "question": "Which recipe is written in my kitchen note?",
+        "gold_chunk_ids": [
+            "kitchen-1"
+        ],
+        "answerable": true,
+        "expected": "cookies"
+    },
+    {
+        "id": "q41",
+        "question": "What date is the history test?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q42",
+        "question": "Why was the history test moved to Friday?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q43",
+        "question": "Who is teaching my history class?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q44",
+        "question": "What mark did I get in my last biology test?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q45",
+        "question": "What colour is the plant cell wall?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q46",
+        "question": "How many cookies does this recipe make?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q47",
+        "question": "What temperature should I set the oven to?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q48",
+        "question": "Should I add chocolate chips to the cookies?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q49",
+        "question": "What did I write about Mars?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    },
+    {
+        "id": "q50",
+        "question": "What time does my biology class start?",
+        "gold_chunk_ids": [],
+        "answerable": false
+    }
 ]

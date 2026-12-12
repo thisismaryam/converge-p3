@@ -32,7 +32,8 @@ def require_test_key(x_test_key: str = Header("")):
     compare_digest compares in constant time, like the password check in Season 2 week 8."""
     expected = os.environ.get("FRIDAY_TEST_KEY", "")
     if not expected or not hmac.compare_digest(x_test_key, expected):
-        raise HTTPException(status_code=401, detail="a valid X-Test-Key is needed")
+        raise HTTPException(
+            status_code=401, detail="a valid X-Test-Key is needed")
 
 
 router = APIRouter(dependencies=[Depends(require_test_key)])
@@ -59,18 +60,26 @@ def ask_model(prompt):
     if not base or not model:
         raise RuntimeError("MODEL_BASE_URL and FRIDAY_MODEL must be set (on GitHub: Actions variables). "
                            "The CI key guide shows where: /tools/friday-ci-key.html")
-    body = json.dumps({"model": model, "temperature": 0, "messages": [{"role": "user", "content": prompt}]}).encode()
-    headers = {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ.get("MODEL_API_KEY", "")}
+    body = json.dumps({"model": model, "temperature": 0, "messages": [
+                      {"role": "user", "content": prompt}]}).encode()
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ.get("MODEL_API_KEY", ""),
+        "User-Agent": "Mozilla/5.0 (compatible; FRIDAY/1.0)"  # Add this line
+    }
     for attempt in range(TRIES):
-        req = urllib.request.Request(base + "/chat/completions", data=body, headers=headers, method="POST")
+        req = urllib.request.Request(
+            base + "/chat/completions", data=body, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read())["choices"][0]["message"]["content"] or ""
         except urllib.error.HTTPError as e:
             if (e.code != 429 and e.code < 500) or attempt == TRIES - 1:
-                raise   # a wrong key (401) or a wrong model name (404) never passes with time: fix the setting
+                # a wrong key (401) or a wrong model name (404) never passes with time: fix the setting
+                raise
             wait = e.headers.get("Retry-After", "")
-            time.sleep(float(wait) if wait.isdigit() else min(30, 2 ** attempt) + random.uniform(0, 1))
+            time.sleep(float(wait) if wait.isdigit() else min(
+                30, 2 ** attempt) + random.uniform(0, 1))
         except (urllib.error.URLError, TimeoutError):
             if attempt == TRIES - 1:
                 raise
@@ -120,6 +129,7 @@ def questions():
 def report():
     path = ROOT / "eval" / "report.json"
     if not path.exists():
-        raise HTTPException(status_code=404, detail="no report yet: run python -m eval.grade and commit eval/report.json")
+        raise HTTPException(
+            status_code=404, detail="no report yet: run python -m eval.grade and commit eval/report.json")
     with open(path, encoding="utf-8") as f:
         return json.load(f)

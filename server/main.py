@@ -1,9 +1,8 @@
 """FRIDAY's server: /health, /chat, and the new task and chat routes, all backed by friday.db."""
+from friday.notes.api import router as notes_router
 import os
 from contextlib import contextmanager
 from pathlib import Path
-from friday.notes.api import router as notes_router
-app.include_router(notes_router)
 import friday_db
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
@@ -26,8 +25,12 @@ _db.close()
 app = FastAPI()
 app.include_router(evals_router)
 
+# Add the notes routes here, AFTER app is defined:
+app.include_router(notes_router)
 
 # --- Schemas ---
+
+
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
     chat_id: int | None = None    # None when the Week 5 page leaves it out
@@ -46,7 +49,8 @@ def health():
 @app.get("/.well-known/converge", response_class=PlainTextResponse)
 def converge_code_word():
     word = (ROOT / ".converge").read_bytes()
-    encoding = "utf-16" if word.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+    encoding = "utf-16" if word.startswith(
+        (b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
     return word.decode(encoding).strip()
 
 
@@ -142,9 +146,11 @@ def step(t, name, summary_in):
 def build_messages(db, chat_id):
     """BARBIE's instructions, the saved tasks, then this chat's last messages (the newest one included)."""
     tasks = friday_db.list_tasks(db)
-    lines = [f"- {x['title']} ({'done' if x['done'] else 'not done'})" for x in tasks]
+    lines = [
+        f"- {x['title']} ({'done' if x['done'] else 'not done'})" for x in tasks]
     notes = "\n".join(lines) or "(no tasks)"
-    system = score.friday_system() + "\n\nYou can read the list but not change it.\nThe person's tasks:\n" + notes
+    system = score.friday_system() + \
+        "\n\nYou can read the list but not change it.\nThe person's tasks:\n" + notes
     history = [{"role": "assistant" if m["who"] == "friday" else "user", "content": m["text"]}
                for m in friday_db.last_messages(db, chat_id)]
     return [{"role": "system", "content": system}] + history
