@@ -1,0 +1,5 @@
+[
+ {"id": "q1", "question": "Which room is the history test in?", "gold_chunk_ids": ["school-1"], "answerable": true, "expected": "room 4"},
+ {"id": "q2", "question": "Why did my history test move to Saturday?", "gold_chunk_ids": ["school-1"], "answerable": true, "expected": "Friday"},
+ {"id": "q3", "question": "What did I write about Mars?", "gold_chunk_ids": [], "answerable": false}
+]

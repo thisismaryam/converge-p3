@@ -1,0 +1,33 @@
+# FRIDAY's eval gate, with week 12's Trick Exam added. Save as .github/workflows/evals.yml. It runs on every pull request.
+# The model settings are Season 2's three: MODEL_API_KEY (a secret), MODEL_BASE_URL and FRIDAY_MODEL (variables).
+name: evals
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run FRIDAY's test (code checks, then judges)
+        run: python -m friday.evals.run --out results.json
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}
+          FRIDAY_MODEL: ${{ vars.FRIDAY_MODEL }}
+      - name: The gate (exits 1 under the line or on a new code-check failure)
+        run: python -m friday.evals.gate results.json --main main-results.json
+      - name: The Trick Exam (exits 1 under your minimum pass rate)
+        run: python -m eval.grade --gate
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          MODEL_BASE_URL: ${{ vars.MODEL_BASE_URL }}
+          FRIDAY_MODEL: ${{ vars.FRIDAY_MODEL }}

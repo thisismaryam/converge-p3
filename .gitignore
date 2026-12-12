@@ -2,10 +2,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .env
+results.json
 traces.jsonl
 *.db
-traces.jsonl
-*.db
-__pycache__/
-*.pyc
-.pytest_cache/

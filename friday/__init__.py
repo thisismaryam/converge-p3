@@ -1,1 +1,1 @@
-"""FRIDAY, as a package: friday.evals holds the week 9 test."""
+"""FRIDAY, as a package: friday.notes holds ask my notes (week 12)."""

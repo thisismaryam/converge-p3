@@ -2,7 +2,8 @@
 import os
 from contextlib import contextmanager
 from pathlib import Path
-
+from friday.notes.api import router as notes_router
+app.include_router(notes_router)
 import friday_db
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
